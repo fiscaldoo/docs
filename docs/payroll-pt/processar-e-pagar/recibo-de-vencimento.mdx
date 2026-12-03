@@ -10,7 +10,7 @@ doc_id: DOC-0203
 article_type: tarefa
 odoo_versions: ["20.0"]
 editions: Community e Enterprise
-fiscaldoo_version: "20.0 (master ba9c8bd7)"
+fiscaldoo_version: "20.0 (master 686efb70)"
 validation: pendente
 approval_state: Pronto para auditoria
 related: [payroll-pt/processar-e-pagar/processar-o-mes, payroll-pt/processar-e-pagar/retencao-de-irs, payroll-pt/processar-e-pagar/pagar-os-salarios]
@@ -42,20 +42,42 @@ A lista tem as colunas **Trabalhador**, **Período**, **Bruto**, **Descontos**, 
 <StepByStep>
 
 1. Abra **Salários › Processar › Recibos de vencimento** e carregue no recibo, por exemplo o de Ana Margarida Pinto de setembro de 2026.
-2. Leia o topo. Os três quadros dão o resumo: **Bruto** (2.400,00 €), **Descontos** (435,00 €) e **Líquido a pagar** (1.965,00 €). À direita, o estado: **Rascunho**, **Validado** ou **Pago**. Os botões mudam com o estado: num recibo **Validado** são **Pagar**, **Corrigir o IRS retido**, **Retificar** e **Ações**; num recibo **Pago**, **Imprimir recibo**, **Corrigir o IRS retido**, **Retificar** e **Ações**.
-   ![Topo do recibo de setembro de Ana Margarida Pinto, pago: Bruto 2.400,00 €, Descontos 435,00 €, Líquido a pagar 1.965,00 €, com os botões Imprimir recibo, Corrigir o IRS retido, Retificar e Ações](/images/payroll-pt/recibo-de-vencimento/01-recibo-pago.png)
+2. Leia o topo. Os três quadros dão o resumo: **Bruto**, **Descontos** e **Líquido a pagar**. À direita, o estado: **Rascunho**, **Validado** ou **Pago**. Os botões mudam com o estado: num recibo **Validado** aparecem **Imprimir recibo**, **Pagar**, **Contabilizar**, **Corrigir o IRS retido**, **Retificar** e **Ações**; num recibo **Pago**, **Imprimir recibo**, **Corrigir o IRS retido**, **Retificar** e **Ações**. Desde dezembro de 2026, o topo tem o **desenho novo**, mais limpo:
+   ![Topo do recibo no desenho novo (Eva Cristina Rocha, novembro de 2026, validado): os três quadros Bruto 1.089,15 €, Descontos 113,60 € e Líquido a pagar 975,55 €, e os botões Imprimir recibo, Pagar, Contabilizar, Corrigir o IRS retido, Retificar e Ações](/images/payroll-pt/recibo-de-vencimento/04-recibo-novo-topo.png)
+   O mesmo topo no **desenho anterior** (recibo pago de setembro de 2026: Bruto 2.400,00 €, Descontos 435,00 €, Líquido a pagar 1.965,00 €):
+   ![(desenho anterior) Topo do recibo de setembro de Ana Margarida Pinto, pago, com os botões Imprimir recibo, Corrigir o IRS retido, Retificar e Ações](/images/payroll-pt/recibo-de-vencimento/01-recibo-pago.png)
 3. No separador **Linhas**, confira cada rubrica: **Quantidade**, **Valor base**, **Abonos** ou **Descontos**. Carregue em **Como foi calculado?** numa linha para ver a regra, o valor usado e a fonte legal.
 4. Por baixo das linhas, leia os totais: **Total de abonos**, **Segurança Social (trabalhador)**, **Total de IRS retido**, **Total de descontos** e **Líquido a receber**. **Contribuição da empresa para a Segurança Social** e **Custo total para a empresa** não saem do salário: são o custo da empresa. O bloco **Como se chegou aos valores** resume a tabela de IRS e as taxas da Segurança Social.
 5. Para o detalhe da Segurança Social e do IRS (base, tabela, escalão, taxa, parcela a abater), abra o separador **Segurança Social e IRS** (ver [Como se calcula a retenção de IRS nos salários](/payroll-pt/retencao-de-irs)).
-6. Carregue em **Imprimir recibo**. Descarrega-se o PDF «Recibo - *nome do trabalhador*.pdf», numa folha A4 na horizontal com o **Original** e o **Duplicado** lado a lado.
+6. Carregue em **Imprimir recibo** (o botão aparece no recibo **Validado** e no recibo **Pago**). Descarrega-se o PDF «Recibo - *nome do trabalhador*.pdf». Desde o desenho novo de dezembro de 2026, o PDF está mais limpo, com o **Original** e o **Duplicado** lado a lado numa folha A4 ao baixo e os totais ao fundo (ver «O desenho novo do recibo», mais abaixo).
 7. Entregue o recibo ao trabalhador e registe a entrega: carregue em **Ações** e escolha **Entregue por e-mail**, **Entregue no portal** ou **Entregue em papel**. O menu da engrenagem do recibo (ao lado do título) tem ainda **Recibo**, **Duplicar**, **Eliminar** e **Anular recibo**. Num recibo **Pago** o fiscaldoo recusa as duas ações com a janela **Operação inválida**: o recibo pago não se elimina e, num lote contabilizado num só lançamento, não se anula sozinho (ver [O recibo já está validado e não se altera](/troubleshooting/recibo-validado-nao-se-altera), onde estão as mensagens vistas no ecrã).
    ![Menu Ações do recibo: Criar corretivo, Recalcular o que mudou, Alteração retroativa da retribuição, Confirmar o retrato e os três registos de entrega](/images/payroll-pt/recibo-de-vencimento/02-menu-acoes.png)
 
 </StepByStep>
 
-### O que vem no PDF
+### O desenho novo do recibo (dezembro de 2026)
 
-O recibo imprime-se numa folha A4 na horizontal, com duas metades iguais separadas por uma linha tracejada: **Original** à esquerda e **Duplicado** à direita. Cada metade tem, por esta ordem (recibo de setembro de 2026 de Ana Margarida Pinto, conferido na demonstração):
+Em dezembro de 2026, o recibo de vencimento passou a ter um **desenho novo, mais limpo**, tanto no ecrã como no PDF. No ecrã, o topo do recibo resume tudo em três quadros — **Bruto**, **Descontos** e **Líquido a pagar** — e os botões mudam com o estado do recibo (ver a captura do topo novo no passo 2, acima).
+
+No PDF, o desenho novo:
+
+- põe no **cabeçalho** o **período**, a **entidade empregadora** e o **NIF**, a **morada** e o **Seguro AT** (seguradora e apólice);
+- usa uma **grelha única**, mais limpa, sem linhas a cortar as células;
+- mostra as **faltas** em **dias** (não em horas) — no exemplo, «nenhuma» — e os **dias com refeição**;
+- deixa visíveis as **bases dos descontos** («Segurança Social 960,00 € × 11 %», «IRS 960,00 € · tabela I») e indica a **taxa de IRS efetiva** (no exemplo, 0,83 %);
+- mostra as **rubricas pelo nome**, a par do **código** (R01 Retribuição base, R21 Subsídio de alimentação, D01 Segurança Social, D02 IRS retido);
+- resume o pagamento na caixa **Como foi pago** e, ao lado, as **Férias do ano**; no ecrã, o recibo mostra ainda o **Custo total para a empresa**;
+- mantém as duas vias — **Original** e **Duplicado** — lado a lado numa folha **A4 ao baixo** (não uma folha por via), com os **totais**, o **Líquido a receber** e, só no Original, o espaço para a **assinatura** ao fundo; com mais linhas do que cabem, continua na folha seguinte («Folha 1/2…») sem separar uma rubrica dos seus detalhes, e os **totais ficam na última folha**;
+- o anexo **Como foram calculados os valores** fica todo em português;
+- o recibo avisa quando falta a **seguradora** na ficha da empresa.
+
+![PDF do recibo no desenho novo (exemplo: Eva Cristina Rocha, novembro de 2026), em A4 ao baixo, com o Original e o Duplicado lado a lado: cabeçalho com período, morada e Seguro AT, grelha única com os códigos e nomes das rubricas, bases dos descontos, Total e Líquido a receber, caixas «Como foi pago» e «Férias do ano», e a declaração de recebimento no Original](/images/payroll-pt/recibo-de-vencimento/05-recibo-novo-pdf.png)
+
+<span className="fd-pending">Pendente de validação no ecrã: o recibo novo foi repercorrido na demonstração (recibo validado de novembro de 2026, PDF impresso) e as capturas acima são desse desenho. Falta repercorrer um recibo **pago** e um recibo com **muitas linhas** ou com **faltas** (a demonstração não tem nenhum); os **códigos das rubricas** (R01, R21, D01, D02) **continuam a imprimir-se**, a par do nome. A descrição do «desenho anterior», mais abaixo, fica como histórico.</span>
+
+### O que vem no PDF (desenho anterior, em revalidação)
+
+No desenho anterior, o recibo imprimia-se numa folha A4 na horizontal, com duas metades iguais separadas por uma linha tracejada: **Original** à esquerda e **Duplicado** à direita. Cada metade tinha, por esta ordem (recibo de setembro de 2026 de Ana Margarida Pinto, conferido na demonstração):
 
 - o título **Recibo de Vencimentos** e, numa linha discreta, a entidade empregadora e o NIF («Entidade empregadora: Empresa Demonstração, Lda — NIF PT599999993»);
 - o cabeçalho em duas colunas: à esquerda o **Período** (Setembro 2026), a **Data Fecho** (30/09/2026), o **Vencimento** (2.400,00), o **Venc./Hora** (13,85) e os **Dias úteis** (22); à direita o **Trabalhador**, o **Nº Mecan.**, a **Categoria profissional**, o **Número da Segurança Social**, o **NIF** e o **Departamento**, e o **Seguro de acidentes de trabalho** («Apólice n.º DEMO-AT-2026-001 — Seguradora Fictícia, SA»);
@@ -67,7 +89,7 @@ O recibo imprime-se numa folha A4 na horizontal, com duas metades iguais separad
 
 Com mais de 20 linhas, o recibo continua na folha seguinte («Folha 1/2»). <span className="fd-pending">Pendente de validação no ecrã: o recibo com mais de 20 linhas e o recibo de um trabalhador com faltas; a demonstração não tem nenhum.</span>
 
-![PDF do recibo de setembro de Ana Margarida Pinto em A4 horizontal: Original e Duplicado lado a lado, com o cabeçalho em duas colunas, as Faltas, a Retenção de IRS, a tabela de códigos, o Total Pago e, no Original, a declaração de recebimento](/images/payroll-pt/recibo-de-vencimento/03-recibo-pdf-original-e-duplicado.png)
+![(desenho anterior) PDF do recibo de setembro de Ana Margarida Pinto em A4 horizontal: Original e Duplicado lado a lado, com o cabeçalho em duas colunas, as Faltas, a Retenção de IRS, a tabela de códigos, o Total Pago e, no Original, a declaração de recebimento](/images/payroll-pt/recibo-de-vencimento/03-recibo-pdf-original-e-duplicado.png)
 
 Os códigos da coluna **Código** (R03, D01, D02…) são estáveis: cada rubrica tem o seu **Código no recibo**, atribuído uma só vez, que se pode editar e é único por empresa (R01… para o que se paga, D04… para o que se desconta); o código interno da rubrica nunca se imprime. Os três códigos das linhas que o motor escreve (Segurança Social D01, IRS D02 e benefícios em espécie D03) escolhem-se na configuração de salários. <span className="fd-pending">Pendente de validação no ecrã: onde se editam o **Código no recibo** e os três códigos na configuração; não se percorreu.</span>
 
@@ -93,6 +115,12 @@ Ler, imprimir e registar a entrega não gera lançamentos contabilísticos.
 {/* Nota interna (lote 98, PAY-152, master 73d6a5fed, docs_demo_98_test, 19/11/2026, administrador): a base não tem o recibo de outubro de 2026 (só junho a setembro de Ana Margarida Pinto, pagos); passos, quadros e PDF refeitos com o de setembro (Imprimir recibo → «Recibo - Ana Margarida Pinto.pdf», A4 horizontal, pdftotext conferido). Capturas 01 e 03 novas. */}
 
 {/* Nota interna (DOCS-022, 3.ª auditoria, master ba9c8bd7): a apólice já sai no PDF (D27 resolvido, só os códigos internos ficam por validar). As ações de correção estão no DOC-0209. */}
+
+{/* Nota interna (03/12/2026, master 686efb70): recibo redesenhado em dezembro (update_features 3cca798d, 457476e4, 686efb70). Desenho novo: cabeçalho com período e morada, grelha única, faltas em dias com a conta por baixo, dias com refeição, bases de descontos, caixas «Como foi pago» e «Custo para a empresa», uma folha por via, Folha 1/2 com muitas linhas, rubricas pelo nome (não por código), taxa de IRS efetiva, anexo «Como foram calculados os valores» em português, aviso de seguradora em falta. POR FAZER: repercorrer o PDF novo na 8069/demonstração e refazer as capturas 01 e 03 (as atuais são do desenho anterior); confirmar se os códigos no recibo deixaram de se imprimir. */}
+
+{/* Nota interna (03/12/2026, master 686efb70): repercorrido o desenho novo na 8069 (odoo20_ce_test, Empresa Demonstração) com o recibo VALIDADO de novembro de 2026 de Eva Cristina Rocha (960,00 € base + subsídio de alimentação; Bruto 1.089,15 €, Descontos 113,60 €, Líquido 975,55 €). Acrescentadas duas capturas do desenho novo: 04-recibo-novo-topo.png (topo no ecrã) e 05-recibo-novo-pdf.png (PDF impresso por «Imprimir recibo», A4 ao baixo). CONFIRMADO no PDF: cabeçalho com período + entidade/NIF + morada + Seguro AT (apólice); grelha única; faltas em dias e «Dias com refeição»; bases dos descontos visíveis; taxa de IRS EFETIVA (0,83 %); caixas «Como foi pago» e «Férias do ano»; Original + Duplicado lado a lado numa folha A4 ao baixo (NÃO «uma folha por via»); «Declaro que recebi…» só no Original. Os CÓDIGOS das rubricas CONTINUAM a imprimir-se (R01 Retribuição base, R21 Subsídio de alimentação, D01 Segurança Social, D02 IRS retido), a par do nome — corrigido o texto que dizia «não por códigos». «Imprimir recibo» aparece no Validado (e no Pago). As capturas antigas 01-recibo-pago.png e 03-recibo-pdf-original-e-duplicado.png ficam como histórico do desenho anterior (secções «desenho anterior»). POR FAZER: recibo pago, recibo com muitas linhas e recibo com faltas (a demonstração não tem). */}
+
+{/* Nota interna (03/12/2026): o artigo passou a LIDERAR com o desenho novo — no passo 2 a captura do topo novo (04) vem primeiro e a do desenho anterior (01) fica logo abaixo marcada «(desenho anterior)»; a captura do PDF antigo (03) também ficou marcada «(desenho anterior)» na legenda. Texto do layout confirmado: A4 ao baixo, Original e Duplicado LADO A LADO (não «uma folha por via»), com mais linhas continua na folha seguinte e os totais na última folha. */}
 
 ## Problemas frequentes
 

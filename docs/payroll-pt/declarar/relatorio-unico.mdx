@@ -3,13 +3,13 @@ id: relatorio-unico
 slug: /payroll-pt/relatorio-unico
 title: Como preparar o Relatório Único
 sidebar_label: Relatório Único
-description: Gerar os anexos A a F do Relatório Único a partir dos dados do ano, corrigir o que estiver errado, registar a entrega feita no portal e retificar.
-keywords: [relatório único, relatorio unico, anexo A, anexo B, anexo D, quadro de pessoal, fluxo de entradas e saídas, fluxo de entradas e saidas, segurança e saúde no trabalho, seguranca e saude no trabalho, registar entrega, retificar, 31 de outubro, Portaria 55/2010]
+description: Gerar os anexos A a F do Relatório Único a partir dos dados do ano, exportar o ficheiro oficial do GEP, corrigir o que estiver errado, registar a entrega feita no portal e retificar.
+keywords: [relatório único, relatorio unico, exportar ficheiro do GEP, ficheiro GEP, GEP, anexo A, anexo B, anexo D, quadro de pessoal, fluxo de entradas e saídas, fluxo de entradas e saidas, segurança e saúde no trabalho, seguranca e saude no trabalho, registar entrega, retificar, 31 de outubro, Portaria 55/2010]
 doc_id: DOC-0230
 article_type: tarefa
 odoo_versions: ["20.0"]
 editions: Community e Enterprise
-fiscaldoo_version: "20.0 (master 7f41ce71b)"
+fiscaldoo_version: "20.0 (master 686efb70)"
 validation: pendente
 approval_state: Pendente de aprovação humana
 related: [payroll-pt/declarar/comprovativos-anuais, troubleshooting/salarios-e-pessoas/faltam-dados-do-trabalhador]
@@ -17,11 +17,12 @@ related: [payroll-pt/declarar/comprovativos-anuais, troubleshooting/salarios-e-p
 
 ## Para que serve?
 
-Prepara os anexos do Relatório Único a partir dos dados de salários do ano, diz o que está errado em cada anexo e guarda o histórico das versões. O fiscaldoo **não entrega** o relatório nem gera um ficheiro para o portal: a entrega é feita por si no portal oficial.
+Prepara os anexos do Relatório Único a partir dos dados do ano, diz o que está errado em cada anexo e guarda o histórico das versões. Desde dezembro de 2026, o fiscaldoo **exporta o ficheiro oficial do GEP** para entregar no portal, com um PDF de cada anexo. Os dados vêm dos salários, do RH e da contabilidade: o quadro de pessoal, as entradas e saídas, a formação, os prestadores de serviços e os dados da entidade. O fiscaldoo **não comunica** o relatório: a entrega continua a ser feita por si no portal oficial, mas já com o ficheiro gerado pelo programa.
 
 ## Quando utilizar?
 
 - Para preparar o relatório do ano anterior, antes de abrir o prazo de entrega.
+- Para exportar o ficheiro oficial do GEP e os PDF dos anexos para entregar no portal.
 - Para registar que a entrega foi feita no portal.
 - Para corrigir um relatório já entregue, com uma versão retificada.
 
@@ -47,8 +48,14 @@ Prepara os anexos do Relatório Único a partir dos dados de salários do ano, d
    ![Separador Anexos do relatório de 2026: os seis anexos, A a F, com o estado Válido](/images/payroll-pt/relatorio-unico/01-anexos.png)
 6. Se um anexo estiver «Com problemas», corrija na origem, por exemplo o **Tipo de contrato** na ficha do trabalhador, e carregue de novo em **Gerar**. As linhas anteriores são substituídas.
 7. Confira no separador **Linhas** tudo o que vai ser declarado.
-8. Preencha e envie o relatório no portal oficial com esses valores, e guarde o comprovativo. <span className="fd-pending">Pendente de validação no ecrã: o portal real não se usa na demonstração.</span>
-9. Com o acesso **Submissor de declarações**, carregue em **Registar entrega** e, na janela de confirmação, em **Confirmar**.
+8. Abra o separador **Antes de exportar**: mostra **Problemas que impedem o ficheiro** e **Pontos a rever** e, em cada um, diz quem e onde corrigir (por exemplo, o trabalhador e o campo que falta). Corrija o que indicar e carregue de novo em **Gerar**.
+   ![Separador «Antes de exportar» do relatório de 2026: «Verificado em», «Problemas que impedem o ficheiro» (1) e «Pontos a rever» (0), com a lista do que corrigir antes de exportar](/images/payroll-pt/relatorio-unico/04-antes-de-exportar.png)
+9. Carregue em **Exportar o ficheiro do GEP**. O programa gera o ficheiro oficial do ano, valida-o campo a campo (os erros aparecem em linguagem simples) e dá um PDF de cada anexo. Em alternativa, **Imprimir os anexos (PDF)** guarda os anexos A a F, um por página, para conferir e arquivar.
+   ![Formulário do Relatório Único de 2026 com os botões «Gerar», «Exportar o ficheiro do GEP», «Imprimir os anexos (PDF)» e «Registar entrega» na barra de cima e o separador «Anexos» com os seis anexos A a F válidos](/images/payroll-pt/relatorio-unico/03-exportar-gep.png)
+   O PDF de cada anexo é como este do **Anexo A — Quadro de pessoal**:
+   ![PDF do Anexo A — Quadro de pessoal do Relatório Único de 2026: a lista dos trabalhadores com contrato a 31/10/2026, com o tipo de contrato, o posto de trabalho, a data de início, as horas por semana e o salário](/images/payroll-pt/relatorio-unico/05-anexo-a-pdf.png)
+10. Entregue o ficheiro no portal oficial do Relatório Único e guarde o comprovativo. <span className="fd-pending">Pendente de validação no ecrã: o portal real não se usa na demonstração.</span>
+11. Com o acesso **Submissor de declarações**, carregue em **Registar entrega** e, na janela de confirmação, em **Confirmar**.
 
 </StepByStep>
 
@@ -79,3 +86,9 @@ Um relatório **Submetida** só tem o botão **Retificar**. Ao carregar, nasce a
 - **O Anexo E avisa que faltam tabelas.** «As tabelas oficiais de greves (51, 52, 53) de 2026 não estão carregadas, por isso não foi gerada nenhuma linha de greve. Importe-as em «Importar as tabelas de greves do Relatório Único».» Em **Salários › Preparar › O que há para fazer este mês?**, grupo **Outros registos e tabelas**, abra **Importar as tabelas de greves do Relatório Único** (só o administrador tem esta ligação), indique o **Ano de referência**, escolha o **Ficheiro (CSV: tabela;código;nome)** e carregue em **Importar**. Com um ficheiro de exemplo de 3 códigos, o **Resultado** foi «3 código(s) criado(s)». Depois, carregue em **Gerar**: o Anexo E ficou com 1 linha. <span className="fd-pending">Pendente de validação no ecrã: o ficheiro oficial das tabelas.</span>
 
 {/* Nota interna (DOCS-046, lote v22-A, 06/11/2026, master d83bdf7ae, base docs_demo_v22a_test): revista só a frase dos perfis, por clique com dois utilizadores criados para isso (só Administrador de Salários; Administrador de Salários e Submissor de declarações), sobre um relatório de 2026 criado no ecrã e deixado em Rascunho. «Retificar» deixou de dizer qual perfil o tem (não provado nesta ronda). O resto do artigo é o da auditoria v20-A (master 0289754a8) e não foi repercorrido. */}
+
+{/* Nota interna (03/12/2026, master 686efb70): dezembro — o RU passou a sair do próprio programa (update_features 1f660424). Novo: botão «Exportar ficheiro do GEP» (ficheiro oficial do ano, validação campo a campo com erros em linguagem simples, PDF de cada anexo), dados dos salários/RH/contabilidade (quadro de pessoal, entradas e saídas, formação, prestadores de serviços, dados da entidade) e separador «Antes de exportar» (avisa, por trabalhador, o que falta). Corrigida a frase antiga que dizia que o fiscaldoo «não gera um ficheiro para o portal». POR FAZER: repercorrer na 8069/demonstração o botão «Exportar ficheiro do GEP» e o separador «Antes de exportar», confirmar os nomes exatos e acrescentar capturas; confirmar o perfil/acesso que vê o botão de exportação. */}
+
+{/* Nota interna (03/12/2026, master 686efb70): tentado repercorrer na 8069 (odoo20_ce_test, Empresa Demonstração). O botão «Exportar ficheiro do GEP» e o separador «Antes de exportar» SÓ existem num registo de Relatório Único, e a lista está VAZIA («O Relatório Único de cada ano aparece aqui… Crie um…»). Criar o registo e carregar em «Gerar» alteraria dados na 8069, o que esta ronda (só navegação/leitura) não podia fazer — por isso as capturas destes dois pontos FICARAM por tirar nessa ronda. */}
+
+{/* Nota interna (03/12/2026, master 686efb70): capturas tiradas NUM CLONE DE TESTE próprio e descartável (base docs_ru_shots_test, cópia pg_dump da odoo20_ce_test, porta 8899 e dbfilter privados, admin próprio; base, filestore, venv e Chrome apagados no fim; a 8069 não foi tocada). Empresa Demonstração, Lda (9 trabalhadores, contratos de 2026). Criado e GERADO um Relatório Único de 2026 (v1): 26 linhas, anexos A–F todos «Válido». Acrescentadas 3 capturas: 03-exportar-gep.png (formulário com os botões «Gerar», «Exportar o ficheiro do GEP», «Imprimir os anexos (PDF)», «Registar entrega» e o separador «Anexos»), 04-antes-de-exportar.png (separador «Antes de exportar» com «Problemas que impedem o ficheiro» e «Pontos a rever») e 05-anexo-a-pdf.png (PDF do Anexo A — Quadro de pessoal, via «Imprimir os anexos (PDF)»). CONFIRMADO: o rótulo do botão é «Exportar O ficheiro do GEP» (corrigido no passo 9, era «Exportar ficheiro do GEP»); o separador «Antes de exportar» lista «Problemas que impedem o ficheiro» e «Pontos a rever» (não estritamente «por trabalhador» — na demonstração, com dados completos, o único bloqueio foi «Não há esquemas oficiais do RU para 2026», que é da configuração/pacote XSD, não dos dados). Existe ainda um separador novo «Anexo 0 — valores escritos» (não documentado aqui). POR FAZER: confirmar o perfil/acesso que vê o botão de exportação e as capturas com um ficheiro XSD do ano carregado (para ver a transferência do ficheiro oficial). */}

@@ -10,15 +10,95 @@ doc_id: DOC-0371
 article_type: conceito
 odoo_versions: ["20.0"]
 editions: Community e Enterprise
-fiscaldoo_version: "20.0 (master ba9c8bd7)"
+fiscaldoo_version: "20.0 (master 686efb70)"
 validation: pendente
 approval_state: Pendente de aprovação humana
 related: [getting-started/o-fiscaldoo/edicoes-e-versoes-suportadas]
 ---
 
-Esta página resume o que mudou no fiscaldoo entre 29 de outubro e 1 de novembro de 2026, a versão 20.0 do dia 1 de novembro (a última é a `ba9c8bd7`). Cada linha diz o que muda para quem usa o produto.
+Esta página resume o que há de novo no fiscaldoo, da mudança mais recente para a mais antiga. A versão 20.0 mais recente é a `686efb70`, de 3 de dezembro de 2026. Cada linha diz o que muda para quem usa o produto. Para a visão por mês, veja o [Histórico de versões e alterações](/changelog/historico-de-versoes).
 
-## Faturação e certificação
+## Dezembro de 2026
+
+A grande mudança de dezembro é a navegação: os menus passam a estar organizados em separadores. Entraram também o recibo de vencimento redesenhado e o Relatório Único a sair do próprio programa.
+
+### Navegação: menus em separadores
+
+- Os menus passam a estar organizados em separadores: cada aplicação abre num painel, com as áreas na barra de cima e, dentro de cada área, os temas a juntar o mesmo assunto. A **Visão geral** de cada aplicação mostra gráficos úteis. Ninguém passa a ver mais nem menos menus do que via.
+- Cada tema deixa de ficar vazio: mostra cartões com os números do que há para fazer (faturas por emitir, documentos por comunicar à AT, pagamentos por aprovar…), com um botão para ir direto à lista.
+- Por baixo dos cartões, cada separador mostra uma lista com as últimas linhas do tema (guias, recibos, linhas por reconciliar…), os atalhos passam para uma coluna à direita, e os temas de análise (vendas, compras, tesouraria, IVA, custos de salários, pessoas) ganham um gráfico dos últimos 12 meses.
+- A barra de cima deixa de mostrar entradas a mais (mostra só o que a pessoa já via) e os painéis mostram os números certos nas **Pendentes**. A lista **Mais entradas** de cada separador faz scroll até ao fim quando tem muitas entradas.
+- Saiba mais em [Os menus em separadores](/getting-started/menus-em-separadores).
+
+### Recibo de vencimento redesenhado
+
+- O recibo de vencimento tem um desenho novo, mais limpo: cabeçalho com o período e a morada, uma grelha única (sem linhas a cortar as células), as faltas e os dias com refeição, as bases dos descontos e as caixas **Como foi pago** e **Custo para a empresa**, com os totais e o espaço para a assinatura sempre ao fundo. É uma folha por via; com muitas linhas, divide-se em folhas («Folha 1/2…») sem separar uma rubrica dos seus detalhes.
+- As faltas aparecem em dias (não em horas), com a conta por baixo («1.706,00 ÷ 30 × 20 dias»), a taxa de IRS mostrada passa a ser a taxa efetiva certa, as rubricas aparecem pelo nome (não por códigos) e o anexo **Como foram calculados os valores** fica todo em português.
+- O recibo avisa quando falta a seguradora na ficha da empresa.
+- Saiba mais em [Como ler e emitir o recibo de vencimento](/payroll-pt/recibo-de-vencimento).
+
+### Salários e pessoas
+
+- Passa a existir um catálogo de rubricas comuns (vales de educação e infância, seguro de saúde, PPR, seguro de vida, cartão oferta…), com o botão **Ativar a partir do catálogo**.
+- Afinações nos cálculos: férias e compensação na cessação do contrato, subsídio de Natal com baixa prolongada, baixas contadas em dias de calendário e prestações proporcionais.
+- Correções: o subsídio de refeição pago em cartão deixa de poder ser pago duas vezes; o recibo corretivo de um aumento mantém o IRS Jovem; o prémio de assiduidade passa a ser proporcional ao tempo de trabalho e a falta por casamento deixa de o tirar; e a folha para a seguradora deixa de contar os quilómetros e o teletrabalho.
+- O assistente de configuração importa trabalhadores e contratos a termo com admissões antigas (anteriores a maio de 2023), sem criar comunicações de admissão à Segurança Social para quem já lá trabalha, e avisa quando falta a morada da empresa antes de a emissão ficar bloqueada.
+- O PDF da declaração anual de rendimentos fica sem topo em branco, com o NIF, a morada e a data de emissão, e distingue «sem retenção» de «retido 0».
+- O ficheiro de pagamento de salários ao banco deixa de perder as letras acentuadas («Salários» deixa de sair «Salrios»).
+
+### Relatório Único
+
+- O Relatório Único passa a sair do próprio programa: um botão **Exportar ficheiro do GEP** gera o ficheiro oficial do ano e valida-o campo a campo, com os erros em linguagem simples, e dá um PDF de cada anexo. Os dados vêm dos salários, do RH e da contabilidade (quadro de pessoal, entradas e saídas, formação, prestadores de serviços e os dados da entidade). Antes de exportar, um separador **Antes de exportar** avisa, por trabalhador, o que falta preencher.
+- Saiba mais em [Como preparar o Relatório Único](/payroll-pt/relatorio-unico).
+
+### IVA e declarações
+
+- Declaração periódica de IVA: o ecrã segue a ordem do formulário oficial, os avisos ficam juntos no topo e passam a ser contadas as aquisições intracomunitárias de bens (campos 10 a 15) e os recibos de compra (campos 20 a 24).
+- O apuramento do IVA só se faz sobre períodos inteiros e já terminados, e o pedido de reembolso (campo 95) passa a seguir as condições do artigo 22.º do CIVA.
+- IVA de caixa: a conciliação bancária passa a contar como pagamento, e as compras deduzem o IVA na data do pagamento.
+- Vendas à distância (OSS e IOSS): um só caminho, posições fiscais só para quem aderiu, taxa escolhida pelo artigo, e a nota de crédito herda a marca da fatura de origem.
+- Novos avisos: fatura de fornecedor com data futura ou fora do prazo de dedução, e preços com IVA incluído nas definições dos impostos.
+- Passa a existir a nota de crédito e de débito só com o valor do IVA, ligada à fatura, para corrigir apenas o imposto (como a Autoridade Tributária indicou para 2027).
+- A ecotaxa (imposto de montante fixo) deixa de ser somada ao IVA: já não aparece a mais nos campos 40/41 da declaração periódica, e o QR da fatura soma-a à base, batendo com o SAF-T e com o total.
+
+### Certificação e documentos
+
+- A anulação de uma fatura já comunicada à Autoridade Tributária passa a chegar mesmo à AT: é comunicada de imediato, com aviso antes de confirmar, e a fatura deixa de ficar como válida no e-Fatura. Deixa de insistir no mesmo pedido quando a AT responde que o documento já está registado, e a própria fatura ganha um atalho para as comunicações com a AT.
+- A fatura e a guia que acompanham os bens passam a exigir, e a guardar na emissão, a morada dos locais de carga e descarga — e esses locais já não mudam depois de emitida, mesmo que se edite a ficha do cliente.
+- Um documento ainda por emitir (por exemplo, um orçamento) já não chega ao cliente por PDF, e-mail ou portal numa empresa portuguesa: só sai depois de emitido, e há um botão de pré-visualização para o ver internamente.
+- Uma nota de crédito ou de débito só pode ser emitida ao mesmo cliente (mesmo NIF) da fatura que corrige, e deixa de ser possível fazer uma nota de crédito sobre outra nota de crédito.
+- Na autofaturação, o acordo com o fornecedor (caixa e data) fica fixo depois da primeira autofatura emitida, e uma data futura passa a pedir confirmação, como nas vendas.
+- Documentos de recuperação (registo de documentos antigos em papel): o SAF-T e o impresso passam a levar a menção legal e a série/número corretos, e o mesmo documento manual já não se pode registar duas vezes.
+- O diário de vendas de uma empresa nova já nasce certificado, com os tipos de documento e a assinatura ligados. Uma série fiscal já não se pode duplicar (cria-se uma nova pelo assistente **Criar série**), e a lista das séries deixa de dar erro ao abrir enquanto o programa prepara os ecrãs.
+
+### SAF-T
+
+- Nas faturas com IVA incluído, uma diferença de 1 cêntimo por linha deixa de impedir o SAF-T do mês, e as datas fiscais passam a seguir o dia da empresa (Lisboa ou Açores) e não o fuso horário de quem está a trabalhar.
+- Os recibos de IVA de caixa passam a ir para o SAF-T com a base, o IVA e os totais certos.
+- Saldos de abertura importados voltam a entrar no SAF-T de contabilidade; a venda de um bem do ativo mantém-se na declaração mesmo ao reverter a alienação; e as vendas e-Taxfree mantêm as linhas isentas na declaração periódica.
+- Ao importar um SAF-T que já traz a contabilidade, o programa deixa de criar os lançamentos em duplicado (vendas e IVA a dobrar).
+- Em faturas em moeda estrangeira, o SAF-T indica a taxa de câmbio efetivamente usada quando a do documento não reproduz o total ao cêntimo.
+
+### Contabilidade e IRC
+
+- Entre empresas do mesmo grupo: a compra criada na outra empresa fica com o imposto certo (autoliquidação e retenção), e anular a fatura passa a tratar também o documento espelho (anula-o ou avisa o contabilista da outra empresa).
+- Derrama municipal: até 50 000 € de matéria coletável vai toda ao município da sede, e um período sem tabela de taxas recusa a derrama em vez de calcular mal.
+- O extrato bancário CAMT.053 com o mesmo identificador passa a juntar só os movimentos novos e a acertar o saldo final.
+- Repostas as correções das retenções (o Mapa e o Modelo 30 imputam ao mês do pagamento; o Modelo 30 traz o tipo de rendimento) e o Mapa de IVA mostra o IVA autoliquidado à parte.
+- Nos painéis, o número de faturas deixa de contar as notas de crédito (e ao contrário), e **Comunicações recusadas pela AT** passa a contar só as que ainda estão por resolver.
+
+### Geral
+
+- Traduções postas em dia: os textos de todos os módulos estão completos em português de Portugal, com termos mais corretos (como «palavra-passe» e «reconciliar») e ajudas nas listas vazias a explicar o que fazer.
+- O calendário fiscal gera-se todos os dias e inclui os prazos ainda abertos de meses anteriores.
+- Os serviços de produção da Autoridade Tributária só ficam acessíveis quando o ambiente está mesmo em Produção; em teste continuam fechados.
+- Contagem de consumos: cada documento assinado conta 1 crédito, cada relatório impresso ou exportado conta 5 e cada recibo pago conta 10; há um ecrã **Consumo de créditos** para o consultar (um relatório em PDF deixa de ser contado duas vezes, e o menu que não abria passou a abrir).
+
+## Novidades anteriores (finais de outubro e novembro de 2026)
+
+As novidades abaixo entraram entre 29 de outubro e o início de novembro de 2026 (versão 20.0 `ba9c8bd7`).
+
+### Faturação e certificação
 
 - As notas de crédito passam a ter séries próprias por diário, e ficam limitadas pelo valor de cada linha da fatura.
 - O recibo emitido num diário de caixa certificado passa a ser assinado, com a cadeia de assinaturas contínua.
@@ -33,7 +113,7 @@ Esta página resume o que mudou no fiscaldoo entre 29 de outubro e 1 de novembro
 - Uma declaração já entregue à AT (declaração periódica de IVA, Modelo 10, IES, DMR, recapitulativa, SAF-T enviado…) nunca volta a rascunho nem se apaga, por nenhum perfil: a tentativa fica registada e a correção faz-se por declaração de substituição.
 - As comunicações à AT mostram sempre o estado e o que fazer, e as credenciais de teste são pedidas antes de comunicar. As credenciais têm «Ver a prontidão» e o histórico das comunicações com o documento.
 
-## IVA
+### IVA
 
 - Uma fatura com IVA a 0 % a um cliente da UE só sai com o NIF validado no VIES. Sem isso, só o perfil **Contabilista certificado** a emite, com o motivo registado. Depois de validar o NIF, o rascunho oferece «Recalcular o IVA».
 - Cada situação tem um só aviso, e uma fatura sem país, ou com o NIF sem o código do país, é recusada ao confirmar, com o que fazer.
@@ -43,7 +123,7 @@ Esta página resume o que mudou no fiscaldoo entre 29 de outubro e 1 de novembro
 - Nas compras a fornecedores de outro país da UE, a autoliquidação é automática (bens e serviços), e as taxas de autoliquidação nacional (construção, sucata…) geram o IVA liquidado e o dedutível.
 - A dedução parcial do IVA (por exemplo, gasóleo a 50 %) leva todo o valor sem IVA para o gasto e só o IVA não dedutível para o custo. Os estornos não podem ter data anterior ao original.
 
-## Contabilidade, bancos e ativos
+### Contabilidade, bancos e ativos
 
 - Nas microentidades, o plano de contas usa só as linhas da Taxonomia M que se aplicam, e o Balanço e a demonstração de resultados batem. O balanço abre sem erro, também para quem só lê.
 - Os mapas fiscais dos ativos ficam visíveis ao perfil **Contabilista certificado**, e o IVA deduzido de um ativo vem da fatura de compra.
@@ -51,7 +131,7 @@ Esta página resume o que mudou no fiscaldoo entre 29 de outubro e 1 de novembro
 - Depreciações: anular um lote estorna nas datas originais, sem duplicar. A venda ou o abate de um ativo emite fatura e recusa datas anteriores a quotas processadas, e os mapas fiscais só se arquivam com o exercício fechado.
 - **Tesouraria:** os valores já vencidos por receber e por pagar entram na previsão, um atraso nos recebimentos nunca faz o saldo subir, o IVA pago ao Estado deixa de aparecer como recebimento e **A quem devo** mostra as dívidas em positivo.
 
-## Salários e pessoas
+### Salários e pessoas
 
 - Marcar os salários como pagos pede confirmação (quantos recibos, valor e data) e exige motivo também fora do ecrã. Só quem tem o acesso extra **Administrador de Salários** anula um pagamento, e nunca um já executado; pode repor o lote, com motivo. O perfil **Processador de salários** gera os pagamentos e o ficheiro de transferências.
 - Um recibo de janeiro de 2027 fica à espera das tabelas de IRS de 2027, em vez de usar as de 2026 sem avisar, e é recusado também em «Validar».
@@ -62,19 +142,19 @@ Esta página resume o que mudou no fiscaldoo entre 29 de outubro e 1 de novembro
 - O trabalhador volta a descarregar o PDF do seu recibo em «O meu espaço» (e só o seu), e os pedidos de alteração de dados mostram quem decide.
 - A prova de uma ausência entregue cala o aviso, e as férias aparecem na ficha do trabalhador. Um trabalhador não pode aprovar a sua própria despesa, e a **Gerência** aprova ou recusa as despesas pelos botões **Aprovar** e **Recusar**, sem as alterar.
 
-## Migração da versão anterior
+### Migração da versão anterior
 
 - A migração importa os documentos certificados e liga os extratos aos lançamentos do histórico.
 - Num ano migrado, a declaração periódica, a demonstração de resultados, o Modelo 22 e o Modelo 10 contam o histórico, com aviso quando o histórico importado não tem imposto.
 - Importar o mesmo ficheiro do histórico duas vezes já não dá erro, e as entradas recusadas são listadas com o motivo.
 
-## Copiloto
+### Copiloto
 
 - O Copiloto responde com ligações para os artigos da documentação, lê faturas em PDF e imagem anexadas, e esconde melhor os NIF, os NISS e os IBAN escritos de várias formas.
 - O assistente da empresa diz que o Copiloto fica desligado até o administrador o ligar.
 - As ligações à IA têm o botão «Testar a ligação» (com o simulador nas bases de teste), e o registo do Copiloto aparece em português.
 
-## Segurança, menus e mensagens
+### Segurança, menus e mensagens
 
 - Cada perfil vê só os menus que lhe cabem: a **Gerência** sem **Configurar**, o **Administrativo** e o **Auditor / ROC** sem **Definições**. O **Auditor / ROC** não pode receber perfis que alterem dados.
 - Cada empresa deixa de ver as reconciliações, os trabalhadores e as numerações das outras.
@@ -88,3 +168,5 @@ Esta página resume o que mudou no fiscaldoo entre 29 de outubro e 1 de novembro
 {/* Nota interna (DOCS-040, corrigido na ronda F-cor, NF5-01/02/03): as frases vêm da página /update (versões aa45851a a ba9c8bd7, comboio 126), sem as alterações só técnicas; a frase sobre «desfazer uma reconciliação bancária e extratos com números portugueses» foi retirada porque as funcionalidades são de versões anteriores a 29/10 (99618d26, 0410d162). Confirmado no ecrã em ba9c8bd7: Tesouraria (vencidos na previsão, atraso sem subir o saldo, A quem devo em positivo), página Alterar palavra-passe em português e extratos migrados com colunas em português; o resto é o texto da página /update. Ligar o histórico de versões (DOC-0372) quando existir. */}
 
 {/* Nota interna (v23-T, DOC-0371, master cebcb888d, base docs_demo_v23t_test): nomes de grupos trocados pelos valores do campo Perfil (ou pelo acesso extra); frases de perfil provadas com utilizadores criados só com um valor do campo Perfil (perfil.*), as que não se provaram ficaram sem dizer o que o perfil vê (lista em reports/LOTE_V23-T.md). */}
+
+{/* Nota interna (03/12/2026, master 686efb70): secção «Dezembro de 2026» escrita a partir das entradas «feito» do /update (update_features/v_*.json de dezembro: menus em separadores 9ed19032/8a919a5c/cf33ddb9/a63f1bdc/4242c09d; recibo 457476e4/3cca798d/686efb70; Relatório Único 1f660424; IVA/SAF-T/certificação/contabilidade aa8b5f5e/82199239/c99067f1/a9c68104/38f61b7a/5a5d0817/457476e4; geral c1b6fa1f/b426e2b0/3929516a/354dd255/5c3f7d89/5a987028). Texto em linguagem corrente, sem códigos de cartão. Ainda não repercorrido no ecrã da 8069: confirmar o desenho exato do recibo novo, o painel dos separadores e o botão «Exportar ficheiro do GEP» antes de publicar. */}
