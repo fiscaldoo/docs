@@ -1,0 +1,130 @@
+---
+id: ambiente-de-testes-e-marca-de-agua
+slug: /fiscal-core/ambiente-de-testes-e-marca-de-agua
+title: Como reconhecer o ambiente de testes e passar a produção
+sidebar_label: Ambiente de testes (aviso e marca de água)
+description: "O aviso amarelo no topo e a marca de água «AMBIENTE DE TESTES — SEM VALOR LEGAL» nos documentos: o que significam, quando aparecem e como passar a empresa para produção."
+keywords: [ambiente de testes, aviso de testes, banner, marca de água, marca de agua, sem valor legal, documentos de teste, base de testes, passar a produção, passar a producao, interruptor de ambiente, ambiente atual, PROD, teste ou produção, certificação em ambiente de testes]
+doc_id: DOC-0452
+article_type: conceito
+odoo_versions: ["20.0"]
+editions: Community e Enterprise
+fiscaldoo_version: "20.0 (master 14556de17)"
+validation: pendente
+approval_state: Pronto para auditoria
+related: [administration/sistema/ambientes-de-teste-e-producao, fiscal-core/certificacao/plano-da-fiscaldoo-e-aviso-de-renovacao, getting-started/primeira-configuracao/ligar-ao-fiscaldoo]
+---
+
+## Para que serve?
+
+Quando a base de dados está em **ambiente de testes**, o fiscaldoo avisa de duas maneiras, para ninguém confundir um ensaio com a faturação a sério:
+
+- um **aviso amarelo no topo** do ecrã: «Certificação em ambiente de testes — os documentos emitidos não têm valor legal.»;
+- uma **marca de água diagonal**, «AMBIENTE DE TESTES — SEM VALOR LEGAL», em todos os documentos que imprime ou guarda em PDF.
+
+Quer dizer uma coisa simples: **tudo o que emitir nesta base não vale nada perante a lei.** Não serve para entregar a um cliente, não conta para a AT e não se cobra. Serve para experimentar, formar pessoas e testar.
+
+Em **produção** (a base da empresa a trabalhar a sério) nada disto aparece: nem o aviso, nem a marca de água.
+
+## Quando aparece?
+
+O aviso e a marca de água aparecem quando **uma** destas três coisas é verdade:
+
+| O que | Como se reconhece |
+|---|---|
+| **A base é de testes** | O nome da base de dados tem a palavra «test». |
+| **A base está marcada como de testes** | É uma base de testes com outro nome, a que o suporte técnico pôs essa marca. |
+| **O interruptor «Ambiente» está em «Ambiente de teste»** | Está em **Definições › Faturação**, no bloco **Localização PT: Segurança e comunicação**. É o caso de um cliente real que ainda **não passou a produção**. |
+
+Basta uma. Por isso, uma base com «test» no nome fica sempre em ambiente de testes, mesmo que ponha o interruptor em **Produção**.
+
+## O que vê
+
+### O aviso no topo
+
+O aviso amarelo fica por cima da barra de menus, em todos os ecrãs. **Todos os utilizadores o veem** e não tem botão para o fechar: um engano entre testes e produção custa caro, por isso o aviso fica sempre à vista.
+
+![O aviso amarelo no topo do ecrã, por cima da barra de menus, com o texto «Certificação em ambiente de testes — os documentos emitidos não têm valor legal.»](/images/fiscal-core/ambiente-de-testes-e-marca-de-agua/01-banner-no-topo.png)
+
+### A marca de água nos documentos
+
+Os documentos saem com o texto **AMBIENTE DE TESTES — SEM VALOR LEGAL** em diagonal, a cinzento claro, repetido por detrás do conteúdo. Fica em **todas as páginas** e não tapa o que está escrito, mas vê-se logo, também numa fotocópia.
+
+Vimos a marca numa **fatura** e num **recibo** emitidos na base de testes:
+
+![Fatura FT D26/31 em PDF com o texto «AMBIENTE DE TESTES — SEM VALOR LEGAL» em diagonal por detrás do conteúdo](/images/fiscal-core/ambiente-de-testes-e-marca-de-agua/02-fatura-com-marca-de-agua.png)
+
+![Recibo RG D26/16 em PDF com a mesma marca de água diagonal](/images/fiscal-core/ambiente-de-testes-e-marca-de-agua/03-recibo-com-marca-de-agua.png)
+
+A marca vale para os documentos impressos e os PDF do programa: faturas, notas de crédito e de débito, recibos, guias de transporte, documentos de trabalho, mapas e relatórios, e os recibos de vencimento. O **talão do ponto de venda** leva, em vez da diagonal, uma linha no cabeçalho com o mesmo texto. <span className="fd-pending">Pendente de validação no ecrã: o recibo de vencimento, a guia de transporte, os mapas e o talão do ponto de venda, que não foram impressos nesta ronda (a marca vem da regra do produto e dos seus testes automáticos).</span>
+
+Os **ficheiros que não são para imprimir**, como o SAF-T em XML e as exportações, **não levam marca de água**: não há onde a pôr sem alterar o ficheiro que se entrega à AT.
+
+## Onde encontrar?
+
+Não há um menu só para isto. O aviso vê-se no topo de qualquer ecrã. O interruptor que decide o ambiente está em:
+
+**Definições › Faturação**, bloco **Localização PT: Segurança e comunicação**, linha **Ambiente atual**.
+
+![Bloco «Ambiente» das Definições, com a linha «Ambiente atual» em «Ambiente de teste» e a nota «Para o mudar, escolha o ambiente e guarde. A produção pede-lhe que escreva PROD para confirmar; o teste não pede confirmação.»](/images/fiscal-core/ambiente-de-testes-e-marca-de-agua/04-definicoes-ambiente-de-teste.png)
+
+## Antes de começar
+
+- O seu perfil é **Administrador** do sistema: as **Definições** e a mudança de ambiente são só dele. Outro perfil não consegue mudar o ambiente.
+- Para passar a produção, esta tem de ser a **base real da empresa** e não uma cópia de ensaio. A passagem é **para a instalação do cliente**, e deve ser feita com o suporte técnico.
+- Tem a instalação **registada na fiscaldoo** (veja [Como ligar a base de dados ao fiscaldoo](/getting-started/ligar-ao-fiscaldoo)), porque é a fiscaldoo que assina os documentos em produção.
+
+## Como passar a produção
+
+<StepByStep>
+
+1. Abra **Definições › Faturação** e procure o bloco **Localização PT: Segurança e comunicação**.
+2. Na linha **Ambiente atual**, escolha **Produção** e carregue em **Guardar**.
+3. Abre-se a janela **Passar a Produção**. Lê-se logo no topo que **«Isto é definitivo»**: a partir de agora a instalação comunica a sério com a Autoridade Tributária, os bancos e a SIBS.
+4. Veja a lista **Estado do arranque em produção**. Cada linha está **Feita** ou **A fazer** (por exemplo: a chave de assinatura, a série certificada, as credenciais da AT de produção, arquivar os utilizadores de demonstração). Pode mudar mesmo com passos por fazer, mas **as comunicações vão falhar até estarem feitos**.
+5. Escreva **PROD**, em maiúsculas, na caixa **Escreva PROD para confirmar**.
+   ![Janela «Passar a Produção» com o aviso «Isto é definitivo», a lista «Estado do arranque em produção» com passos Feitos e A fazer, a caixa com PROD escrito e os botões «Passar a Produção» e «Manter o ambiente de teste»](/images/fiscal-core/ambiente-de-testes-e-marca-de-agua/05-assistente-passar-a-producao.png)
+6. Carregue em **Passar a Produção**. A página recarrega, o **Ambiente atual** passa a **Produção** e o aviso amarelo desaparece.
+   ![Bloco «Ambiente» das Definições com a linha «Ambiente atual» em «Produção»](/images/fiscal-core/ambiente-de-testes-e-marca-de-agua/07-definicoes-ambiente-producao.png)
+
+</StepByStep>
+
+Quem mudou o ambiente, e quando, fica no **Registo de auditoria**. Para **voltar** a **Ambiente de teste** basta escolher essa opção e guardar: não pede confirmação e desfaz o que a mudança tinha ligado.
+
+## Resultado esperado
+
+- **Ambiente de testes:** o aviso amarelo no topo e a marca de água em todos os documentos.
+- **Produção:** sem aviso e sem marca de água. A mesma fatura, emitida em produção, sai limpa:
+
+![Fatura em PDF emitida em produção, sem marca de água](/images/fiscal-core/ambiente-de-testes-e-marca-de-agua/06-fatura-em-producao-sem-marca.png)
+
+<HelpCallout type="risco" title="Uma base com «test» no nome nunca é produção">
+A janela **Passar a Produção** avisa-o: se o nome da base tem «test» (ou tem a marca de teste), a comunicação à AT fica bloqueada aqui, escolha o que escolher, por segurança, e o aviso e a marca de água mantêm-se. Para faturar a sério, use sempre a base real da empresa, nunca uma cópia de ensaio.
+</HelpCallout>
+
+## Notas importantes
+
+- **Nunca entregue a um cliente um documento com a marca de água**, nem lhe cobre por ele: não tem valor legal. Uma fatura a sério emite-se na base de produção e corrige-se com nota de crédito, não se apaga ([Como emitir uma nota de crédito](/fiscal-core/emitir-uma-nota-de-credito)).
+- **A marca não se pode desligar** nem esconder: enquanto a base estiver em ambiente de testes, os documentos saem marcados.
+- **Documentos antigos da base de testes.** Na demonstração, uma fatura e um recibo emitidos **antes** de a marca existir continuaram a imprimir-se sem ela (ficam com o aspeto com que foram emitidos); os que se emitiram depois, e as suas segundas vias, saem com marca. <span className="fd-pending">Pendente de validação: se é este o comportamento pretendido para os documentos já emitidos.</span>
+- **O que mais muda num ambiente de testes** (a AT simulada, a rede bloqueada, a fiscaldoo simulada) está em [Como separar o ambiente de testes do de produção](/administration/ambientes-de-teste-e-producao).
+- **O aviso do plano da fiscaldoo** só aparece em produção, nunca em ambiente de testes. Veja [O plano da fiscaldoo e o aviso de renovação](/fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao).
+
+## Problemas frequentes
+
+### Passei a produção e o aviso amarelo continua
+
+- **Causa:** a base ainda conta como de testes por outro motivo: o nome tem «test», ou tem a marca de teste. O interruptor é só um dos três motivos.
+- **O que fazer:** veja a tabela «Quando aparece?». Se esta é a base real da empresa e o nome tem «test», peça ao suporte técnico para a tratar. Não passe a faturar a clientes enquanto o aviso estiver visível.
+
+### Não vejo a opção «Produção» ou o botão «Guardar» recusa a mudança
+
+- **Causa:** o seu perfil não é Administrador do sistema. O ecrã diz «Só o administrador do sistema pode mudar o ambiente. Peça ao administrador que o faça.»
+- **O que fazer:** peça ao administrador que faça a mudança.
+
+### Escrevi PROD e a janela diz que nada foi alterado
+
+- **Causa:** a confirmação não é exatamente **PROD** em maiúsculas.
+- **O que fazer:** escreva **PROD**, sem espaços nem aspas, e carregue de novo em **Passar a Produção**.
+
+{/* Nota interna (05/12/2026, master 14556de17): artigo novo (DOC-0452), temas «ambiente de testes: aviso + marca de água» (TESTES-PLANO, AFINACOES-249) e passagem a produção (ENV-SWITCH #4598). Vistos no ecrã com o administrador: aviso no topo na 8069 (odoo20_ce_test; texto «Certificação em ambiente de testes — os documentos emitidos não têm valor legal.»), bloco «Localização PT: Segurança e comunicação › Ambiente atual» (8069, «Ambiente de teste»), e, numa CÓPIA descartável da 8069 (fd_docs_amb_test, porta 10081, crons desligados, guarda de rede ligada): PDF da fatura FT D26/31 e do recibo RG D26/16 com a marca (pdftoppm), janela «Passar a Produção» com a lista do arranque e o PROD escrito, confirmação com PROD (o «Ambiente atual» passou a «Produção» e ficou no registo), fatura FT D26/32 em produção sem marca. Para a cópia comportar-se como produção (o nome «fd_docs_amb_test» tem «test», logo a base conta como de testes) usou-se, só nessa cópia, um módulo auxiliar que devolve «produção» em _document_environment, como fazem os testes test_testes_plano_indicators.py; sem ele o aviso amarelo continua mesmo com o interruptor em Produção, que é o que o artigo diz. A mensagem «Só o administrador do sistema pode mudar o ambiente…» vem do código (wizard l10n_pt_environment_switch), não foi provocada no ecrã. Os tipos de documento da marca vêm de ir_actions_report_test_watermark.py e dos testes; só se viram a fatura e o recibo (os restantes estão marcados pendentes). Observação: FT D26/28 e RG D26/15, emitidos antes do deploy da marca, imprimem-se sem ela; a FT D26/31 (nova) e a 2.ª via têm. */}

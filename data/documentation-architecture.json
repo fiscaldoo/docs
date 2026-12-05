@@ -12,7 +12,7 @@
   "base_url": "https://docs.fiscaldoo.pt",
   "formato_url": "https://docs.fiscaldoo.pt/<categoria>/<slug>",
   "inventario": "data/feature-inventory.json (750 funcionalidades)",
-  "artigos": 447,
+  "artigos": 449,
   "categorias": 11,
   "perfis": {
    "U": "Utilizador sem conhecimentos contabilísticos",
@@ -68,7 +68,7 @@
      "slug": "certificacao",
      "titulo": "Certificação e séries",
      "pasta": "docs/fiscal-core/certificacao",
-     "artigos": 11
+     "artigos": 13
     },
     {
      "slug": "faturacao",
@@ -101,7 +101,7 @@
      "artigos": 7
     }
    ],
-   "artigos": 57
+   "artigos": 59
   },
   {
    "slug": "accounting-pt",
@@ -26602,6 +26602,89 @@
     "nota de crédito só de IVA",
     "NIF errado",
     "ofício circulado 25120"
+   ],
+   "edicoes": "Community e Enterprise",
+   "versoes_odoo": [
+    "20.0"
+   ],
+   "visibilidade": "pública",
+   "estado": "Pronto para auditoria"
+  },
+  {
+   "id": "DOC-0452",
+   "categoria": "fiscal-core",
+   "secao": "certificacao",
+   "slug": "ambiente-de-testes-e-marca-de-agua",
+   "caminho": "fiscal-core/ambiente-de-testes-e-marca-de-agua",
+   "url": "https://docs.fiscaldoo.pt/fiscal-core/ambiente-de-testes-e-marca-de-agua",
+   "titulo": "Como reconhecer o ambiente de testes e passar a produção",
+   "resumo": "Explica o aviso amarelo no topo e a marca de água «AMBIENTE DE TESTES — SEM VALOR LEGAL», quando aparecem e como passar a empresa para produção.",
+   "tipo": "conceito",
+   "perfis": [
+    "Administrador",
+    "Consultor Odoo"
+   ],
+   "nivel": "intermédio",
+   "prioridade": "P2",
+   "video": "não",
+   "funcionalidades": [],
+   "relacionados": [
+    "DOC-0324",
+    "DOC-0453"
+   ],
+   "relacionados_caminho": [
+    "administration/ambientes-de-teste-e-producao",
+    "fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao"
+   ],
+   "palavras_chave": [
+    "ambiente de testes",
+    "marca de água",
+    "aviso de testes",
+    "sem valor legal",
+    "passar a produção",
+    "marca de agua",
+    "passar a producao"
+   ],
+   "edicoes": "Community e Enterprise",
+   "versoes_odoo": [
+    "20.0"
+   ],
+   "visibilidade": "pública",
+   "estado": "Pronto para auditoria"
+  },
+  {
+   "id": "DOC-0453",
+   "categoria": "fiscal-core",
+   "secao": "certificacao",
+   "slug": "plano-da-fiscaldoo-e-aviso-de-renovacao",
+   "caminho": "fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao",
+   "url": "https://docs.fiscaldoo.pt/fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao",
+   "titulo": "O plano da fiscaldoo e o aviso de renovação",
+   "resumo": "Mostra onde ver o plano, o estado e a validade, e o que fazer quando aparece o aviso de que faltam 30 dias ou menos para expirar.",
+   "tipo": "tarefa",
+   "perfis": [
+    "Administrador",
+    "Consultor Odoo"
+   ],
+   "nivel": "intermédio",
+   "prioridade": "P2",
+   "video": "não",
+   "funcionalidades": [],
+   "relacionados": [
+    "DOC-0014",
+    "DOC-0452"
+   ],
+   "relacionados_caminho": [
+    "fiscal-core/chaves-de-assinatura",
+    "fiscal-core/ambiente-de-testes-e-marca-de-agua"
+   ],
+   "palavras_chave": [
+    "plano",
+    "renovar",
+    "expira",
+    "validade do plano",
+    "aviso do plano",
+    "renovacao"
    ],
    "edicoes": "Community e Enterprise",
    "versoes_odoo": [

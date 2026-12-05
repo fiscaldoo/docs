@@ -34,6 +34,8 @@ Explica a diferença entre a base onde se experimenta e a base onde a empresa tr
 Não há um menu para isto. O ambiente vê-se:
 
 - no **nome da base de dados**: uma base de testes tem «test» no nome;
+- pelo **aviso amarelo no topo** do ecrã («Certificação em ambiente de testes — os documentos emitidos não têm valor legal.») e pela **marca de água** «AMBIENTE DE TESTES — SEM VALOR LEGAL» nos documentos ([Como reconhecer o ambiente de testes e passar a produção](/fiscal-core/ambiente-de-testes-e-marca-de-agua));
+- em **Definições › Faturação**, bloco **Localização PT: Segurança e comunicação**, na linha **Ambiente atual**;
 - em **Contabilidade › Configurar › Faturação certificada › Credenciais da AT**, na coluna **Ambiente**, para os envios à AT.
 
 ## Antes de começar
@@ -51,6 +53,7 @@ O menu **Credenciais da AT** só aparece a quem tem esse direito. Foi percorrido
 | **Correio, bancos, SIBS, pagamentos** | Nunca | Se estiverem ligados |
 | **Quem assina os documentos** | Uma fiscaldoo simulada, com uma chave fictícia e o certificado 9999: os documentos não servem para nada na lei | A fiscaldoo verdadeira, com a chave de API da instalação |
 | **Valor fiscal dos documentos** | Nenhum | Total: corrigem-se com nota de crédito, e não se apagam |
+| **Aviso no topo e marca de água** | Aviso amarelo em todos os ecrãs e marca diagonal «AMBIENTE DE TESTES — SEM VALOR LEGAL» nos documentos | Nenhum dos dois |
 
 A separação está **no servidor**, e não só no ecrã: ninguém a contorna por engano, nem com um clique. Visto no ecrã: o simulador da AT e a fiscaldoo simulada, que numa base de testes diz «Base de teste: uma fiscaldoo simulada assina com uma chave fictícia e o certificado 9999.» ([Como ligar a instalação à fiscaldoo, que assina os documentos](/fiscal-core/chaves-de-assinatura)). <span className="fd-pending">Pendente de validação no ecrã: as outras linhas (rede, correio, bancos, SIBS, pagamentos), que vêm do guia de operação.</span>
 
@@ -66,6 +69,10 @@ A separação está **no servidor**, e não só no ecrã: ninguém a contorna po
 </StepByStep>
 
 ## Passar para produção
+
+O ambiente da base escolhe-se em **Definições › Faturação**, bloco **Localização PT: Segurança e comunicação**, linha **Ambiente atual**: escolhe **Produção**, guarda, e a janela **Passar a Produção** mostra o que falta e pede que escreva **PROD** para confirmar. Os passos, com imagens, estão em [Como reconhecer o ambiente de testes e passar a produção](/fiscal-core/ambiente-de-testes-e-marca-de-agua). Uma base com «test» no nome nunca passa a produção por este interruptor.
+
+O que se segue diz respeito só às **credenciais da AT**, que também têm o seu ambiente.
 
 É uma operação da base de produção, com o suporte técnico. Na ficha de **Credenciais da AT**: escolha **Produção**, escreva o **Utilizador do webservice** e a **Palavra-passe do webservice**, carregue o certificado que a AT enviou e marque **Usado para envio**. Um conjunto por empresa e por ambiente. Depois de gravados, os segredos aparecem tapados e só se podem substituir.
 

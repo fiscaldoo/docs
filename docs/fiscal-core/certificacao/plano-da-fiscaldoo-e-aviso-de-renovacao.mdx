@@ -1,0 +1,124 @@
+---
+id: plano-da-fiscaldoo-e-aviso-de-renovacao
+slug: /fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao
+title: O plano da fiscaldoo e o aviso de renovação
+sidebar_label: Plano da fiscaldoo e aviso de renovação
+description: "Ver o plano da fiscaldoo, o seu estado e até quando está ativo, e o que fazer quando aparece o aviso no topo a dizer que faltam 30 dias ou menos para expirar."
+keywords: [plano, plano da fiscaldoo, plano fiscaldoo, expira, expirar, renovar, renovação, renovacao, validade do plano, aviso de plano, aviso do plano, estado do plano, ativo até, assinatura da fiscaldoo, subscrição, 30 dias]
+doc_id: DOC-0453
+article_type: tarefa
+odoo_versions: ["20.0"]
+editions: Community e Enterprise
+fiscaldoo_version: "20.0 (master 14556de17)"
+validation: pendente
+approval_state: Pronto para auditoria
+related: [fiscal-core/certificacao/ambiente-de-testes-e-marca-de-agua, fiscal-core/certificacao/chaves-de-assinatura, getting-started/primeira-configuracao/ligar-ao-fiscaldoo]
+---
+
+## Para que serve?
+
+A fiscaldoo é quem assina os documentos certificados da empresa, e isso faz-se ao abrigo de um **plano**. Este artigo mostra onde o administrador vê **qual é o plano**, **em que estado está** e **até quando está ativo**, e o que significa e o que fazer quando aparece um **aviso no topo** a dizer que o plano está perto do fim.
+
+O aviso existe para que o plano nunca expire sem ninguém dar por isso. Se expirar, o serviço da fiscaldoo é interrompido e, como é ela que assina, os **documentos novos podem deixar de se emitir** (veja [A fatura não é assinada](/troubleshooting/chave-de-assinatura-expirada)).
+
+## Quando utilizar?
+
+- Aparece no topo do ecrã o aviso «O seu plano fiscaldoo expira em … dias».
+- Quer saber **até quando** o plano está ativo, sem ir ao portal.
+- Vai fazer uma renovação e quer confirmar depois que ficou registada.
+
+## Onde encontrar?
+
+**Definições › Faturação**, bloco **Certificação PT**, na linha **fiscaldoo: assinatura e certificado de software**. O plano aparece por baixo do certificado de software, em três linhas: **Plano fiscaldoo**, **Estado do plano** e **Validade do plano**.
+
+O aviso de renovação aparece **no topo de qualquer ecrã**, por cima da barra de menus.
+
+## Antes de começar
+
+- O seu perfil é **Administrador** do sistema. As **Definições** são só dele, e o aviso de renovação **só aparece aos administradores**. Os outros utilizadores não veem o aviso nem o plano.
+- A instalação está registada na fiscaldoo e tem a **Chave de API** guardada ([Como ligar a base de dados ao fiscaldoo](/getting-started/ligar-ao-fiscaldoo)): é assim que a fiscaldoo diz qual é o plano.
+
+## Como utilizar
+
+### Como ver o plano
+
+<StepByStep>
+
+1. Abra **Definições › Faturação** e desça até ao bloco **Certificação PT**.
+2. Na linha **fiscaldoo: assinatura e certificado de software**, olhe para as três linhas do plano:
+   - **Plano fiscaldoo**: o nome do plano;
+   - **Estado do plano**: o estado, tal como a fiscaldoo o comunica;
+   - **Validade do plano**: **Ativo até** e a data do último dia, ou **Sem data de fim** se o plano não tem prazo.
+   ![Linhas «Plano fiscaldoo», «Estado do plano» e «Validade do plano» por baixo do certificado de software, com o nome do plano, o estado e «Ativo até 25/12/2026»](/images/fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao/02-ficha-do-plano.png)
+3. Se as três linhas não aparecem, a fiscaldoo ainda não comunicou o plano a esta instalação. Não é um erro: o resto da certificação funciona como sempre.
+
+</StepByStep>
+
+### O aviso de renovação
+
+Quando faltam **30 dias ou menos** para o fim do plano, aparece no topo do ecrã uma faixa azul-clara com o prazo, a data e o botão **Renovar**:
+
+![Faixa azul no topo do ecrã: «O seu plano fiscaldoo expira em 20 dias (até 25/12/2026). Renove para não interromper o serviço.», com o botão Renovar e um X para dispensar](/images/fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao/01-aviso-do-plano-no-topo.png)
+
+O texto muda com o que falta:
+
+| O que falta | O que lê |
+|---|---|
+| 2 a 30 dias | «O seu plano fiscaldoo expira em 20 dias (até 25/12/2026). Renove para não interromper o serviço.» |
+| 1 dia | «O seu plano fiscaldoo expira em 1 dia (até …). Renove para não interromper o serviço.» |
+| O último dia | «O seu plano fiscaldoo expira hoje (…). Renove para não interromper o serviço.» |
+| Já passou | «O seu plano fiscaldoo expirou em …. Renove-o para repor o serviço.» |
+
+O dia da data é o **último dia em que o plano está ativo**: conta como dia completo.
+
+#### O que fazer
+
+<StepByStep>
+
+1. Carregue em **Renovar**. Abre o portal da fiscaldoo **noutro separador**, na página do plano, e o ecrã em que estava fica como estava.
+2. No portal, faça a renovação do plano.
+3. Depois de renovar, volte às **Definições** e confira a **Validade do plano**: deve mostrar a nova data. A faixa deixa de aparecer quando faltarem mais de 30 dias.
+
+</StepByStep>
+
+<span className="fd-pending">Pendente de validação no ecrã: o portal da fiscaldoo e a renovação em si, a que a demonstração não chega (sem rede). O botão **Renovar** abre o endereço que a fiscaldoo comunica com o plano; se a fiscaldoo não comunicar um endereço, a faixa aparece **sem** o botão.</span>
+
+#### Dispensar o aviso
+
+O **X** à direita fecha a faixa **até ao dia seguinte**, só neste navegador: se voltar amanhã, ou abrir noutro navegador, a faixa volta enquanto o plano não for renovado. Dispensar não renova nada.
+
+## Resultado esperado
+
+- Faltam **mais de 30 dias**: nenhum aviso. O plano vê-se só nas Definições.
+- Faltam **30 dias ou menos**: a faixa com o prazo e o botão **Renovar**, só aos administradores.
+- Depois de renovar: a **Validade do plano** mostra a nova data e a faixa desaparece.
+
+## Notas importantes
+
+<HelpCallout type="atencao" title="O aviso só aparece em produção">
+Num **ambiente de testes** o aviso do plano **nunca** aparece: aí aparece só o aviso amarelo de testes ([Como reconhecer o ambiente de testes](/fiscal-core/ambiente-de-testes-e-marca-de-agua)). Por isso não o vai ver numa base de ensaio, mesmo que o plano esteja a acabar.
+</HelpCallout>
+
+- **Só os administradores.** Um utilizador sem perfil de administrador do sistema não vê a faixa. Cabe ao administrador avisar quem trata da renovação.
+- **Sem datas, sem aviso.** Se o plano não tem data de fim, ou a fiscaldoo não comunicou o plano, não aparece aviso nenhum e nada falha.
+- **A leitura do plano não depende de estar ligado agora.** A instalação guarda uma cópia da última resposta da fiscaldoo e a faixa lê essa cópia, por isso aparece mesmo que a fiscaldoo não responda no momento. A instalação atualiza a cópia uma vez por dia.
+- **O estado aparece como a fiscaldoo o comunica.** Na demonstração, o **Estado do plano** apareceu escrito como «active» (em inglês), tal como a fiscaldoo o enviou. <span className="fd-pending">Pendente de validação: se o produto deve mostrar o estado traduzido para português.</span>
+
+## Problemas frequentes
+
+### Não vejo as linhas do plano nas Definições
+
+- **Causa:** a fiscaldoo ainda não comunicou o plano a esta instalação, ou a instalação não tem a **Chave de API** guardada.
+- **O que fazer:** confirme a chave ([Como ligar a base de dados ao fiscaldoo](/getting-started/ligar-ao-fiscaldoo)) e carregue em **Ver na fiscaldoo se esta empresa pode assinar**. Se continuar sem plano, fale com o suporte.
+
+### Renovei, mas a faixa continua
+
+- **Causa:** a instalação ainda tem a cópia antiga do plano. A cópia atualiza-se uma vez por dia e quando a fiscaldoo é consultada.
+- **O que fazer:** em **Definições › Faturação**, carregue em **Ver na fiscaldoo se esta empresa pode assinar** e confira a **Validade do plano**. Recarregue a página. Se a data nova aparece, a faixa desaparece.
+
+### O plano expirou e não consigo emitir documentos
+
+- **Causa:** com o plano expirado, o serviço da fiscaldoo está interrompido e é ela que assina os documentos.
+- **O que fazer:** renove o plano e veja [A fatura não é assinada](/troubleshooting/chave-de-assinatura-expirada). Os documentos já emitidos continuam a poder ser vistos e impressos.
+
+{/* Nota interna (05/12/2026, master 14556de17): artigo novo (DOC-0453), tema «aviso do plano aos administradores» (TESTES-PLANO). Visto no ecrã com o administrador numa CÓPIA descartável da 8069 (fd_docs_amb_test, porta 10081, crons desligados, guarda de rede ligada): fiscaldoo simulada com um plano injetado («fiscaldoo Pro», estado active, valid_until a 20 dias, renew_url fictício https://painel.fiscaldoo.pt/plano) e, como nos testes test_testes_plano_indicators.py, ambiente forçado a produção só nessa cópia (módulo auxiliar que devolve «produção» em _document_environment + interruptor em PROD): faixa «O seu plano fiscaldoo expira em 20 dias (até 25/12/2026). Renove para não interromper o serviço.» com o botão Renovar e o X; linhas «Plano fiscaldoo / Estado do plano / Validade do plano» (Ativo até 25/12/2026) em Definições › Faturação, bloco Certificação PT. «Estado do plano» aparece como «active» (valor da plataforma, sem tradução). A tabela dos outros prazos (1 dia, hoje, expirou), a dispensa até ao dia seguinte (localStorage), a cópia atualizada uma vez por dia (cron) e a ausência do aviso em testes e a utilizadores sem perfil de administrador vêm do código (l10n_pt_fiscaldoo_indicators.py, environment_banner.js, pt_PT.po) e dos testes, não se provocaram no ecrã além do caso dos 20 dias. O botão Renovar abre o endereço que a plataforma envia (renew_url, só http/https); na demonstração foi o fictício. O portal real não foi aberto (sem rede). */}

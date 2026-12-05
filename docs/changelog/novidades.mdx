@@ -61,6 +61,12 @@ A grande mudança de dezembro é a navegação: os menus passam a estar organiza
 - Passa a existir a nota de crédito e de débito só com o valor do IVA, ligada à fatura, para corrigir apenas o imposto (como a Autoridade Tributária indicou para 2027).
 - A ecotaxa (imposto de montante fixo) deixa de ser somada ao IVA: já não aparece a mais nos campos 40/41 da declaração periódica, e o QR da fatura soma-a à base, batendo com o SAF-T e com o total.
 
+### Ambiente de testes e plano da fiscaldoo
+
+- Quando a base está em **ambiente de testes**, o fiscaldoo mostra um **aviso amarelo no topo** («Certificação em ambiente de testes — os documentos emitidos não têm valor legal.») e todos os documentos e relatórios saem com uma **marca de água diagonal** «AMBIENTE DE TESTES — SEM VALOR LEGAL». Em produção nada disto aparece. Saiba mais em [Como reconhecer o ambiente de testes e passar a produção](/fiscal-core/ambiente-de-testes-e-marca-de-agua).
+- Passar a produção faz-se num só sítio, em **Definições › Faturação** (linha **Ambiente atual**), com uma janela que mostra o que ainda falta e pede que escreva **PROD** para confirmar.
+- Em **Definições › Faturação**, os administradores veem o **plano da fiscaldoo**, o seu estado e **até quando está ativo**. Quando faltam **30 dias ou menos**, aparece um **aviso no topo** (só aos administradores e só em produção) com o botão **Renovar**. Saiba mais em [O plano da fiscaldoo e o aviso de renovação](/fiscal-core/plano-da-fiscaldoo-e-aviso-de-renovacao).
+
 ### Certificação e documentos
 
 - A anulação de uma fatura já comunicada à Autoridade Tributária passa a chegar mesmo à AT: é comunicada de imediato, com aviso antes de confirmar, e a fatura deixa de ficar como válida no e-Fatura. Deixa de insistir no mesmo pedido quando a AT responde que o documento já está registado, e a própria fatura ganha um atalho para as comunicações com a AT.
